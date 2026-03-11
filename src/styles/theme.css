@@ -1,0 +1,78 @@
+/* ===== STEPANKA'S GALLERY — DESIGN TOKENS ===== */
+
+:root {
+  /* Colour palette */
+  --color-pink:   #FF6EB4;
+  --color-purple: #B57BFF;
+  --color-yellow: #FFD93D;
+  --color-coral:  #FF8C69;
+  --color-mint:   #7DDFB8;
+  --color-sky:    #7AC8F5;
+
+  /* Accent rotation (6 colours, pick by order % 6) */
+  --accent-0: var(--color-pink);
+  --accent-1: var(--color-purple);
+  --accent-2: var(--color-yellow);
+  --accent-3: var(--color-coral);
+  --accent-4: var(--color-mint);
+  --accent-5: var(--color-sky);
+
+  /* Backgrounds */
+  --bg-page:    #FFF5FB;
+  --bg-card:    #FFFFFF;
+  --bg-overlay: rgba(30, 10, 50, 0.80);
+
+  /* Text */
+  --text-primary:   #3D2B5C;
+  --text-secondary: #8B6BA8;
+  --text-on-dark:   #FFFFFF;
+
+  /* Typography */
+  --font-display: 'Fredoka One', cursive;
+  --font-body:    'Nunito', sans-serif;
+
+  /* Shape */
+  --radius-sm:  10px;
+  --radius-md:  18px;
+  --radius-lg:  30px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card:  0 4px 18px rgba(181, 123, 255, 0.18);
+  --shadow-hover: 0 10px 32px rgba(181, 123, 255, 0.30);
+  --shadow-nav:   0 2px 12px rgba(181, 123, 255, 0.20);
+
+  /* Transitions */
+  --t-fast:   130ms ease;
+  --t-normal: 260ms ease;
+  --t-slow:   480ms ease;
+
+  /* Slideshow */
+  --slideshow-interval-ms: 5000;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.15); opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}

@@ -1,0 +1,25 @@
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 60px 20px;
+  animation: fadeIn var(--t-normal) ease;
+}
+
+.loading-spinner__ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 5px solid transparent;
+  border-top-color: var(--color-pink);
+  border-right-color: var(--color-purple);
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-spinner__text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+}

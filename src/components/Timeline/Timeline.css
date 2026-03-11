@@ -1,0 +1,199 @@
+.timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  width: 100%;
+}
+
+.timeline-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 80px 24px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.timeline-empty span {
+  font-size: 3rem;
+}
+
+/* Year section */
+.timeline-year {
+  margin-bottom: 40px;
+  /* push heading below sticky header when scrolled into view */
+  scroll-margin-top: 120px;
+}
+
+.timeline-year__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.timeline-year__badge {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, var(--color-pink), var(--color-purple));
+  color: white;
+  padding: 4px 18px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 3px 10px rgba(181, 123, 255, 0.25);
+}
+
+.timeline-year__age {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-purple);
+  opacity: 0.75;
+}
+
+/* Vertical timeline line */
+.timeline-entries {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline-entries::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--color-pink), var(--color-purple), var(--color-mint));
+  border-radius: 3px;
+  opacity: 0.35;
+}
+
+/* Individual entry */
+.timeline-entry {
+  position: relative;
+  margin-bottom: 20px;
+  animation: floatIn var(--t-slow) ease both;
+}
+
+.timeline-entry__dot {
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+  z-index: 1;
+}
+
+.timeline-entry__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--t-normal), box-shadow var(--t-normal);
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+.timeline-entry__card:hover {
+  transform: translateX(4px) translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.timeline-entry__img-wrap {
+  flex-shrink: 0;
+  width: 110px;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: linear-gradient(135deg, #f0e6ff, #ffe6f5);
+}
+
+.timeline-entry__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow);
+}
+
+.timeline-entry__card:hover .timeline-entry__img {
+  transform: scale(1.08);
+}
+
+.timeline-entry__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeline-entry__date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.timeline-entry__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+/* Floating year-nav buttons */
+.timeline-nav {
+  position: fixed;
+  right: 20px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+
+.timeline-nav__btn {
+  background: white;
+  color: var(--color-purple);
+  border: 2px solid var(--color-purple);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(181, 123, 255, 0.2);
+  transition: transform var(--t-normal), box-shadow var(--t-normal), background var(--t-normal), color var(--t-normal);
+  cursor: pointer;
+  text-align: center;
+}
+
+.timeline-nav__btn:hover {
+  transform: translateX(-3px);
+  box-shadow: 0 5px 16px rgba(181, 123, 255, 0.4);
+}
+
+.timeline-nav__btn--active {
+  background: linear-gradient(135deg, var(--color-pink), var(--color-purple));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(181, 123, 255, 0.45);
+}
+
+@media (max-width: 480px) {
+  .timeline-entry__img-wrap {
+    width: 80px;
+    height: 60px;
+  }
+
+  .timeline-entry__title {
+    font-size: 0.95rem;
+  }
+}

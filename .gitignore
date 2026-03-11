@@ -29,3 +29,4 @@ public/metadata.json
 *.njsproj
 *.sln
 *.sw?
+scripts/__pycache__/

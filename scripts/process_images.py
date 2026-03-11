@@ -23,6 +23,15 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+# Load custom labels from sibling _image_utils (graceful fallback if not present)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from _image_utils import load_custom_labels, CUSTOM_LABELS_FILE
+except ImportError:
+    def load_custom_labels():  # type: ignore[misc]
+        return {}
+    CUSTOM_LABELS_FILE = Path(__file__).resolve().parent.parent / "custom_labels.json"
+
 # ── Pillow availability check ──────────────────────────────────────────────
 try:
     from PIL import Image, ExifTags, ImageFile
@@ -144,6 +153,10 @@ def process(input_dir: Path, output_dir: Path, skip_existing: bool, verbose: boo
         print(f"No images found in {input_dir}")
         return
 
+    custom_labels = load_custom_labels()
+    if custom_labels:
+        print(f"  Loaded {len(custom_labels)} custom label(s) from {CUSTOM_LABELS_FILE.name}")
+
     records = []
     seen_slugs: dict[str, int] = {}
     skipped: list[str] = []
@@ -196,9 +209,9 @@ def process(input_dir: Path, output_dir: Path, skip_existing: bool, verbose: boo
             "id":        uid,
             "filename":  out_name,
             "thumbnail": f"thumbs/{out_name}",
-            "title":     title_from_stem(stem),
+            "title":     None,  # assigned after sorting (order-based default)
             "date":      date,
-            "order":     0,   # assigned below after sorting
+            "order":     0,     # assigned below after sorting
             "width":     w,
             "height":    h,
         })
@@ -208,10 +221,12 @@ def process(input_dir: Path, output_dir: Path, skip_existing: bool, verbose: boo
         for name in skipped:
             print(f"  - {name}")
 
-    # Sort by date ascending, assign order
+    # Sort by date ascending, then assign order + title
     records.sort(key=lambda r: r["date"])
     for i, rec in enumerate(records):
         rec["order"] = i + 1
+        # Use custom label if set, otherwise default to zero-padded order number
+        rec["title"] = custom_labels.get(rec["filename"], f"{i + 1:06d}")
 
     manifest = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
